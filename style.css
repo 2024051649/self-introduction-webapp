@@ -1,0 +1,86 @@
+
+body {
+    background-color: #f4f6fa;
+    font-family: Arial, sans-serif;
+    color: #263248;
+}
+
+nav {
+    background-color: #243b63;
+    padding: 20px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 15px;
+    text-decoration: none;
+}
+
+/* 각 화면 영역 */
+section {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* 홈페이지 */
+#home {
+    background-color: #e4edfa;
+    text-align: center;
+    padding: 45px 30px;
+}
+
+/* 제목 */
+h2 {
+    color: #294a7c;
+    border-bottom: 2px solid #e4eaf3;
+    padding-bottom: 10px;
+}
+
+/* 방명록 입력 영역 */
+.guestbook-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 500px;
+    margin-top: 20px;
+}
+
+.guestbook-form label {
+    font-weight: bold;
+}
+
+.guestbook-form input,
+.guestbook-form textarea {
+    padding: 12px;
+    border: 1px solid #ccd5e2;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+/* 등록 버튼 */
+#submit-btn {
+    background-color: #243b63;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#submit-btn:hover {
+    background-color: #365d91;
+}
+
+/* 방명록 목록 */
+#message-list {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #f4f6fa;
+    border-radius: 8px;
+}

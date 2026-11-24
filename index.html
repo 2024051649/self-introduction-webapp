@@ -1,0 +1,450 @@
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wang Yong Yi | 자기소개 웹앱</title>
+
+    <style>
+        /* 기본 스타일 */
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Malgun Gothic", Arial, sans-serif;
+            background-color: #f4f6fa;
+            color: #263248;
+            line-height: 1.8;
+        }
+
+        /* 상단 메뉴 */
+        nav {
+            background-color: #243b63;
+            padding: 18px;
+            text-align: center;
+        }
+
+        nav a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            margin: 5px 16px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #93c5fd;
+        }
+
+        /* 각 화면 영역 */
+        section {
+            max-width: 850px;
+            margin: 25px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        /* 홈페이지 */
+        #home {
+            background-color: #e4edfa;
+            text-align: center;
+            padding: 55px 30px;
+        }
+
+        h1 {
+            color: #1c355c;
+            font-size: 32px;
+        }
+
+        h2 {
+            color: #294a7c;
+            border-bottom: 2px solid #e4eaf3;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #365d91;
+        }
+
+        /* 프로젝트 */
+        .project {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .project:last-child {
+            border-bottom: none;
+        }
+
+        summary {
+            cursor: pointer;
+            color: #294a7c;
+            font-weight: bold;
+        }
+
+        details {
+            background-color: #f4f6fa;
+            border-radius: 8px;
+            padding: 12px 15px;
+        }
+
+        details p {
+            margin: 10px 0;
+        }
+
+        /* 연락처 */
+        #contact a {
+            color: #2563a6;
+            overflow-wrap: anywhere;
+        }
+
+        /* 방명록 입력 영역 */
+        .guestbook-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 550px;
+            margin-top: 20px;
+        }
+
+        .guestbook-form label {
+            font-weight: bold;
+        }
+
+        .guestbook-form input,
+        .guestbook-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5e2;
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        .guestbook-form input:focus,
+        .guestbook-form textarea:focus {
+            outline: 2px solid #93b4e3;
+            border-color: #365d91;
+        }
+
+        #submit-btn {
+            background-color: #243b63;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #submit-btn:hover {
+            background-color: #365d91;
+        }
+
+        /* 방명록 목록 */
+        #message-list {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f4f6fa;
+            border-radius: 8px;
+        }
+
+        .message-item {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 12px;
+            border: 1px solid #e0e6ef;
+            border-radius: 8px;
+        }
+
+        .message-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .message-item strong {
+            color: #243b63;
+        }
+
+        .message-item p {
+            margin: 8px 0;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .message-item small {
+            color: #777;
+        }
+
+        footer {
+            text-align: center;
+            color: #777;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* 모바일 화면 */
+        @media (max-width: 600px) {
+            section {
+                margin: 15px;
+                padding: 20px;
+            }
+
+            nav a {
+                margin: 5px 8px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 상단 메뉴 -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">소개</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#contact">연락처</a>
+        <a href="#guestbook">방명록</a>
+    </nav>
+
+    <!-- S01 홈페이지 -->
+    <section id="home">
+        <h1>안녕하세요! Wang Yong Yi입니다.</h1>
+        <p>저의 자기소개 웹사이트에 오신 것을 환영합니다.</p>
+        <p>컴퓨터학부에서 프로그래밍과 데이터베이스를 공부하고 있습니다.</p>
+    </section>
+
+    <!-- S02 자기소개 -->
+    <section id="about">
+        <h2>소개</h2>
+        <p><strong>이름:</strong> Wang Yong Yi</p>
+        <p><strong>전공:</strong> 컴퓨터학부</p>
+        <p><strong>관심 분야:</strong> 웹 개발, 데이터베이스</p>
+        <p>
+            학교에서 프로그래밍과 데이터베이스를 배우고 있습니다.
+            수업에서 배운 내용을 직접 실습해 보는 것을 좋아합니다.
+        </p>
+    </section>
+
+    <!-- S03 프로젝트 -->
+    <section id="projects">
+        <h2>프로젝트</h2>
+
+        <div class="project">
+            <h3>1. 데이터베이스 실습</h3>
+            <p>
+                수업에서 SQL을 이용한 데이터베이스 실습을 진행했습니다.
+            </p>
+
+            <details>
+                <summary>자세히 보기</summary>
+                <p>
+                    PostgreSQL을 이용하여 테이블을 만들고,
+                    기본키와 외래키를 설정하는 실습을 했습니다.
+                </p>
+                <p>
+                    SQL을 사용하여 데이터를 조회하고
+                    수정하는 방법을 배웠습니다.
+                </p>
+            </details>
+        </div>
+
+        <div class="project">
+            <h3>2. 자기소개 웹앱</h3>
+            <p>
+                HTML, CSS, JavaScript를 이용하여
+                자기소개 웹사이트를 만들고 있습니다.
+            </p>
+
+            <details>
+                <summary>자세히 보기</summary>
+                <p>
+                    HTML로 웹페이지의 내용을 만들고
+                    CSS로 화면을 꾸몄습니다.
+                </p>
+                <p>
+                    JavaScript를 사용하여 방명록 기능을 만들었습니다.
+                </p>
+                <p>
+                    GitHub로 소스 코드를 관리하고
+                    AWS를 이용하여 웹사이트를 배포할 계획입니다.
+                </p>
+            </details>
+        </div>
+    </section>
+
+    <!-- S04 연락처 -->
+    <section id="contact">
+        <h2>연락처</h2>
+        <p>문의 사항이 있으면 이메일로 연락해주세요.</p>
+        <p>
+            <a href="mailto:18237988677@163.com">
+                18237988677@163.com
+            </a>
+        </p>
+    </section>
+
+    <!-- S05 방명록 -->
+    <section id="guestbook">
+        <h2>방명록</h2>
+        <p>방문하신 분들은 간단한 글을 남겨주세요.</p>
+
+        <form class="guestbook-form" id="guestbook-form">
+
+            <label for="nickname">닉네임</label>
+            <input
+                type="text"
+                id="nickname"
+                placeholder="닉네임을 입력하세요"
+                maxlength="20"
+                required
+            >
+
+            <label for="message">내용</label>
+            <textarea
+                id="message"
+                placeholder="메시지를 입력하세요"
+                maxlength="200"
+                rows="4"
+                required
+            ></textarea>
+
+            <button type="submit" id="submit-btn">
+                등록
+            </button>
+
+        </form>
+
+        <h3>최근 방명록</h3>
+
+        <div id="message-list">
+            <p>아직 등록된 글이 없습니다.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Wang Yong Yi | 자기소개 웹앱</p>
+    </footer>
+
+    <!-- 방명록 JavaScript -->
+    <script>
+        const form = document.getElementById("guestbook-form");
+        const nicknameInput = document.getElementById("nickname");
+        const messageInput = document.getElementById("message");
+        const messageList = document.getElementById("message-list");
+
+        // 로컬 테스트용 방명록 데이터
+        let messages = [];
+
+        try {
+            const saved = localStorage.getItem("guestbook");
+            const parsed = JSON.parse(saved || "[]");
+
+            if (Array.isArray(parsed)) {
+                messages = parsed;
+            }
+        } catch (error) {
+            messages = [];
+        }
+
+        // 방명록 목록 표시
+        function showMessages() {
+            messageList.innerHTML = "";
+
+            if (messages.length === 0) {
+                const empty = document.createElement("p");
+                empty.textContent = "아직 등록된 글이 없습니다.";
+                messageList.appendChild(empty);
+                return;
+            }
+
+            // 최신 글 10개 표시
+            const recent = messages.slice().reverse().slice(0, 10);
+
+            recent.forEach(function(item) {
+                const box = document.createElement("div");
+                box.className = "message-item";
+
+                const name = document.createElement("strong");
+                name.textContent = item.nickname;
+
+                const content = document.createElement("p");
+                content.textContent = item.message;
+
+                const date = document.createElement("small");
+                date.textContent = item.date || "";
+
+                box.appendChild(name);
+                box.appendChild(content);
+                box.appendChild(date);
+
+                messageList.appendChild(box);
+            });
+        }
+
+        // 방명록 등록
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const nickname = nicknameInput.value.trim();
+            const message = messageInput.value.trim();
+
+            if (nickname === "" || message === "") {
+                alert("닉네임과 내용을 모두 입력해주세요.");
+                return;
+            }
+
+            if (nickname.length > 20 || message.length > 200) {
+                alert("입력 가능한 글자 수를 확인해주세요.");
+                return;
+            }
+
+            const newMessage = {
+                nickname: nickname,
+                message: message,
+                date: new Date().toLocaleString("ko-KR")
+            };
+
+            messages.push(newMessage);
+
+            // 현재 브라우저에 저장
+            try {
+                localStorage.setItem(
+                    "guestbook",
+                    JSON.stringify(messages)
+                );
+            } catch (error) {
+                messages.pop();
+                alert("브라우저에 저장할 수 없습니다.");
+                return;
+            }
+
+            // 입력창 초기화
+            nicknameInput.value = "";
+            messageInput.value = "";
+
+            showMessages();
+            alert("방명록이 등록되었습니다.");
+        });
+
+        // 웹페이지 시작 시 목록 불러오기
+        showMessages();
+    </script>
+
+</body>
+</html>
