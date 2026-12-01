@@ -342,109 +342,170 @@
     </footer>
 
     <!-- 방명록 JavaScript -->
-    <script>
-        const form = document.getElementById("guestbook-form");
-        const nicknameInput = document.getElementById("nickname");
-        const messageInput = document.getElementById("message");
-        const messageList = document.getElementById("message-list");
 
-        // 로컬 테스트용 방명록 데이터
-        let messages = [];
+<script>
+    // AWS AppSync 연결 설정
+    const API_URL = "https://2bmqcxhb7zdxrgoq7qt3gfseoy.appsync-api.ap-southeast-2.amazonaws.com/graphql";
+    const API_KEY = "da2-wb5gldhzdjhdtifacwj3ppiu7y";
+
+    const form = document.getElementById("guestbook-form");
+    const nicknameInput = document.getElementById("nickname");
+    const messageInput = document.getElementById("message");
+    const messageList = document.getElementById("message-list");
+    const submitButton = document.getElementById("submit-btn");
+
+    // GraphQL API 요청
+    async function graphqlRequest(query, variables = {}) {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "x-api-key": API_KEY
+            },
+            body: JSON.stringify({
+                query: query,
+                variables: variables
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.errors) {
+            throw new Error(
+                result.errors?.[0]?.message ||
+                "API 요청에 실패했습니다."
+            );
+        }
+
+        return result.data;
+    }
+
+    // DynamoDB 방명록 조회
+    async function showMessages() {
+        const query = `
+            query {
+                listGuestbook {
+                    boardId
+                    entryId
+                    name
+                    message
+                    createdAt
+                }
+            }
+        `;
+
+        const data = await graphqlRequest(query);
+        const messages = data.listGuestbook || [];
+
+        messageList.replaceChildren();
+
+        if (messages.length === 0) {
+            const empty = document.createElement("p");
+            empty.textContent = "아직 등록된 글이 없습니다.";
+            messageList.appendChild(empty);
+            return;
+        }
+
+        // 최신 글 10개 표시
+        messages.slice(0, 10).forEach(function(item) {
+            const box = document.createElement("div");
+            box.className = "message-item";
+
+            const name = document.createElement("strong");
+            name.textContent = item.name;
+
+            const content = document.createElement("p");
+            content.textContent = item.message;
+
+            const date = document.createElement("small");
+            date.textContent = new Date(
+                item.createdAt
+            ).toLocaleString("ko-KR", {
+                timeZone: "Asia/Seoul"
+            });
+
+            box.appendChild(name);
+            box.appendChild(content);
+            box.appendChild(date);
+
+            messageList.appendChild(box);
+        });
+    }
+
+    // DynamoDB 방명록 등록
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const nickname = nicknameInput.value.trim();
+        const message = messageInput.value.trim();
+
+        if (nickname === "" || message === "") {
+            alert("닉네임과 내용을 모두 입력해주세요.");
+            return;
+        }
+
+        if (nickname.length > 20 || message.length > 200) {
+            alert("입력 가능한 글자 수를 확인해주세요.");
+            return;
+        }
+
+        const mutation = `
+            mutation AddGuestbook(
+                $name: String!,
+                $message: String!
+            ) {
+                addGuestbook(
+                    name: $name,
+                    message: $message
+                ) {
+                    boardId
+                    entryId
+                    name
+                    message
+                    createdAt
+                }
+            }
+        `;
+
+        submitButton.disabled = true;
+        submitButton.textContent = "등록 중...";
 
         try {
-            const saved = localStorage.getItem("guestbook");
-            const parsed = JSON.parse(saved || "[]");
-
-            if (Array.isArray(parsed)) {
-                messages = parsed;
-            }
-        } catch (error) {
-            messages = [];
-        }
-
-        // 방명록 목록 표시
-        function showMessages() {
-            messageList.innerHTML = "";
-
-            if (messages.length === 0) {
-                const empty = document.createElement("p");
-                empty.textContent = "아직 등록된 글이 없습니다.";
-                messageList.appendChild(empty);
-                return;
-            }
-
-            // 최신 글 10개 표시
-            const recent = messages.slice().reverse().slice(0, 10);
-
-            recent.forEach(function(item) {
-                const box = document.createElement("div");
-                box.className = "message-item";
-
-                const name = document.createElement("strong");
-                name.textContent = item.nickname;
-
-                const content = document.createElement("p");
-                content.textContent = item.message;
-
-                const date = document.createElement("small");
-                date.textContent = item.date || "";
-
-                box.appendChild(name);
-                box.appendChild(content);
-                box.appendChild(date);
-
-                messageList.appendChild(box);
+            await graphqlRequest(mutation, {
+                name: nickname,
+                message: message
             });
-        }
 
-        // 방명록 등록
-        form.addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            const nickname = nicknameInput.value.trim();
-            const message = messageInput.value.trim();
-
-            if (nickname === "" || message === "") {
-                alert("닉네임과 내용을 모두 입력해주세요.");
-                return;
-            }
-
-            if (nickname.length > 20 || message.length > 200) {
-                alert("입력 가능한 글자 수를 확인해주세요.");
-                return;
-            }
-
-            const newMessage = {
-                nickname: nickname,
-                message: message,
-                date: new Date().toLocaleString("ko-KR")
-            };
-
-            messages.push(newMessage);
-
-            // 현재 브라우저에 저장
-            try {
-                localStorage.setItem(
-                    "guestbook",
-                    JSON.stringify(messages)
-                );
-            } catch (error) {
-                messages.pop();
-                alert("브라우저에 저장할 수 없습니다.");
-                return;
-            }
-
-            // 입력창 초기화
             nicknameInput.value = "";
             messageInput.value = "";
 
-            showMessages();
-            alert("방명록이 등록되었습니다.");
-        });
+            try {
+                await showMessages();
+                alert("방명록이 등록되었습니다.");
+            } catch (error) {
+                alert("등록 완료. 목록 조회에 실패했습니다.");
+                console.error(error);
+            }
 
-        // 웹페이지 시작 시 목록 불러오기
-        showMessages();
-    </script>
+        } catch (error) {
+            alert("등록 실패: " + error.message);
+            console.error(error);
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "등록";
+        }
+    });
+
+    // 웹페이지 시작 시 목록 불러오기
+    showMessages().catch(function(error) {
+        messageList.textContent =
+            "방명록 조회 실패: " + error.message;
+
+        console.error(error);
+    });
+</script>
+
 
 </body>
 </html>
